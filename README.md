@@ -1,5 +1,5 @@
 # GameStation
-Repositório criado para desenvolver um produto de software de uma lan house 
+Repositório criado para desenvolver um Banco de Dados de uma lan house 
 
 ## Contexto
 Sistema para gerenciar entrada, saída, histórico e itens utilizados por cada cliente. Com relatório mensal e também diário.
