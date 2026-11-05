@@ -94,6 +94,10 @@ CREATE TABLE Sessao (
     REFERENCES Cliente(idCliente)
 );
 
+CREATE TABLE Produto (
+    idProduto INT UNSIGNED NOT NULL PRIMARY KEY,
+    nome VARCHAR(200) NOT NULL,
+    preço DECIMAL(8,2) NOT NULL);
 -- =========================================================================
 -- 3. POVOANDO O BANCO DE DADOS (INSERÇÃO DE DADOS - DML)
 -- =========================================================================
