@@ -1,0 +1,61 @@
+CREATE DATABASE IF NOT EXISTS GameStation;
+CREATE TABLE CLIENTE ( 
+id_cliente INT PRIMARY KEY,
+nome VARCHAR(100) NOT NULL,
+cpf VARCHAR(11) UNIQUE NOT NULL,
+data_cadastro  DATE NOT NULL  
+);
+CREATE TABLE COMPUTADOR(
+id_pc INT PRIMARY KEY,
+apelido VARCHAR(30) UNIQUE NOT NULL,
+valor_hora DECIMAL(8,2) NOT NULL CHECK (valor_hora > 0),
+status_pc VARCHAR(20) NOT NULL DEFAULT 'DISPONIVEL'
+); 
+CREATE TABLE FUNCIONARIO(
+id_funcionario INT PRIMARY KEY,
+nome VARCHAR(150) NOT NULL,
+cargo VARCHAR(50) NOT NULL,
+salario DECIMAL (8,2) NOT NULL CHECK (salario > 0)
+);
+CREATE TABLE PRODUTO(
+id_produto INT PRIMARY KEY,
+nome VARCHAR(100) NOT NULL UNIQUE,
+preco DECIMAL(8,2) NOT NULL CHECK (preco > 0),
+estoque INT NOT NULL DEFAULT 0 CHECK (estoque >= 0)
+);
+CREATE TABLE SESSAO(
+id_sessao INT PRIMARY KEY,
+id_cliente INT NOT NULL,
+id_pc INT NOT NULL,
+id_funcionario INT NOT NULL,
+minutos INT NOT NULL CHECK (minutos > 0),
+FOREIGN KEY (id_cliente) REFERENCES CLIENTE(id_cliente),
+FOREIGN KEY (id_pc) REFERENCES COMPUTADOR(id_pc),
+FOREIGN KEY (id_funcionario) REFERENCES FUNCIONARIO(id_funcionario)
+);
+CREATE TABLE VENDA(
+id_venda INT PRIMARY KEY,
+id_cliente INT NOT NULL,
+id_funcionario INT NOT NULL,
+valor_total DECIMAL (10,2) NOT NULL CHECK (valor_total >=0),
+forma_pagamento VARCHAR(20) NOT NULL,
+FOREIGN KEY (id_cliente) REFERENCES CLIENTE(id_cliente),
+FOREIGN KEY (id_funcionario) REFERENCES FUNCIONARIO(id_funcionario)
+);
+CREATE TABLE ITEM_VENDA(
+id_item INT PRIMARY KEY,
+id_venda INT NOT NULL,
+id_produto INT NOT NULL,
+quantidade INT NOT NULL CHECK (quantidade > 0),
+FOREIGN KEY (id_venda) REFERENCES VENDA(id_venda),
+FOREIGN KEY (id_produto) REFERENCES PRODUTO(id_produto)
+);
+CREATE TABLE MANUTENCAO_PC(
+id_manutencao INT PRIMARY KEY,
+id_funcionario INT NOT NULL,
+id_pc INT NOT NULL,
+descricao VARCHAR(250) NOT NULL,
+custo DECIMAL(8,2) NOT NULL DEFAULT 0.00 CHECK (custo >=0),
+FOREIGN KEY (id_pc) REFERENCES COMPUTADOR(id_pc),
+FOREIGN KEY (id_funcionario) REFERENCES FUNCIONARIO(id_funcionario)
+);
